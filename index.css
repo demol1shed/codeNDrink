@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* System fonts only: external fonts are forbidden */
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

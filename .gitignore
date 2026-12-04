@@ -35,3 +35,6 @@ pnpm-debug.log*
 # İşletim sistemi dosyaları
 .DS_Store
 Thumbs.db
+
+# Lock dosyası: 3 kişi arasında çakışma olmasın, ZIP küçük kalsın
+package-lock.json
