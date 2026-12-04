@@ -1,11 +1,13 @@
-# Photo credits (AbsurdGridStage)
+# Photo credits (Arda's stages)
 
-Photos in `public/images/arda/absurd/` come from Wikimedia Commons. Only public domain, CC0 and CC BY
-files were used. Each file was resized to 240x240 (center crop) and had its metadata stripped.
-CC BY files require attribution, which this table provides.
+Photos in `public/images/arda/` come from Wikimedia Commons. Only public domain, CC0 and CC BY
+files were used. Each file was cropped, resized and had its metadata stripped (`absurd/` files are
+240x240 center crops, `microdiff/` is a 120x288 crop of the traffic light). CC BY files require
+attribution, which this table provides. File names without a folder prefix live in `absurd/`.
 
 | File | Original title | Author | License | Source |
 |---|---|---|---|---|
+| `microdiff/trafik-lambasi.jpg` | Traffic signal repeater in Porto.jpg | Novoklimov | CC0 | <https://commons.wikimedia.org/wiki/File:Traffic_signal_repeater_in_Porto.jpg> |
 | `yaya-gecidi.jpg` | Tel aviv landscape pedestrian crosswalk zebra crossing public domain 18.jpg | Equalhuman | CC0 | <https://commons.wikimedia.org/wiki/File:Tel_aviv_landscape_pedestrian_crosswalk_zebra_crossing_public_domain_18.jpg> |
 | `dort-yollu-kavsak.jpg` | Intersection Kainuuntie Oulu 20251108.jpg | Estormiz | CC0 | <https://commons.wikimedia.org/wiki/File:Intersection_Kainuuntie_Oulu_20251108.jpg> |
 | `sokak-kosesi.jpg` | Cobblestone zebra crossing crosswalk (27813061567).jpg | Eric Fischer | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Cobblestone_zebra_crossing_crosswalk_(27813061567).jpg> |

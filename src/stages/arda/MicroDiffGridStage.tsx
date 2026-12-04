@@ -3,7 +3,8 @@ import type { StageProps } from '../../types/captcha';
 
 const COLS = 3;
 const CELLS = COLS * COLS;
-const BASE_W = 40; // CSS px; SVG is drawn 1:1 (no viewBox scaling) so the 2px gap stays exact
+const PHOTO = '/images/arda/microdiff/trafik-lambasi.jpg'; // 120x288 source, shown at 3x density
+const BASE_W = 40; // CSS px; explicit inline width/height so the 2px gap stays exact
 const ODD_W = BASE_W + 2;
 const H = 96;
 
@@ -15,14 +16,14 @@ const TAUNTS = [
 ];
 
 function TrafficLight({ width }: { width: number }) {
-  const cx = width / 2;
+  // Same photo in every cell; only the rendered width differs. Inline style beats Tailwind's `height: auto`.
   return (
-    <svg width={width} height={H} viewBox={`0 0 ${width} ${H}`} aria-hidden="true" focusable="false">
-      <rect x="0" y="0" width={width} height={H} rx="8" fill="#1f2937" />
-      <circle cx={cx} cy="20" r="10" fill="#ef4444" />
-      <circle cx={cx} cy="48" r="10" fill="#4b5563" />
-      <circle cx={cx} cy="76" r="10" fill="#4b5563" />
-    </svg>
+    <img
+      src={PHOTO}
+      alt=""
+      draggable={false}
+      style={{ width, height: H, flexShrink: 0, objectFit: 'fill' }}
+    />
   );
 }
 
