@@ -6,7 +6,7 @@ Bu CAPTCHA **geçilemez**: kullanıcı hiçbir zaman "doğrulanmış" olmaz, "bi
 * **Challenge'lar sürekli ve rastgele döner.** Ekibin seçtiği challenge havuzundan (`registry.ts`) bir aşama rastgele seçilir; bitince (`onPass`) ya da başarısız olunca sıradaki yine rastgele seçilir. Sabit sıra yoktur, aynı aşama art arda bile gelebilir, döngü sonsuzdur.
 * **`onPass` artık "CAPTCHA geçildi" demek değildir**, yalnızca "bu challenge bitti, havuzdan yenisini ver" demektir. Durum (şüphe puanı, toplam deneme, geçen süre) tur boyunca birikir.
 * **Her aşama tekrar tekrar mount edilebilir.** Aşama bileşeni kendi state'ini mount'ta sıfırlar ve içeriğini (doğru hücre, hedef değer, yönerge vb.) her mount'ta rastgele üretir; sabit cevap tutmaz.
-* **Karar bekleyen çelişkiler:** Aşağıdaki §5'teki sabit tırmanış sırası ve "bitince çıkan" `HumanityCertificate` final ekranı bu kurala aykırıdır. Faz 2'den önce ekipçe karar verilecek (örn. sertifika sahte/ulaşılamaz mı, yoksa belli sürede bir "ara" ekran mı); o zamana dek bu iki maddeye göre kod yazılırken `onPass` akışı değişebilir kabul edin.
+* **`HumanityCertificate` final değil, ara ekrandır (karar: ara ekran).** Her `CERTIFICATE_EVERY = 5` tamamlanan challenge'dan sonra araya girer: konfeti, süre, deneme, insan yüzdesi gösterilir, ama sonuç her zaman yetersizdir ("sertifika basılamadı"). **"Tekrar Kanıtla"** butonu challenge döngüsüne geri döner. Sabit `App.tsx`'te tutulur, aralığı değiştirmek tek satırdır.
 
 ## 1. Teknoloji Yığını (Stack) ve Zorunlu Kısıtlar
 Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu olacak şekilde tasarlanmıştır:
@@ -129,24 +129,23 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 2. **Aşama 7 — Sapan Kaydırıcı / Slingshot Slider (`src/stages/dogukan/SlingshotSliderStage.tsx`):**
    * Angry Birds fırlatma mekaniği: Kullanıcı kaydırıcıyı geriye çekip bırakır; `requestAnimationFrame` tabanlı fizik/sürtünme simülasyonuyla imleç ileri fırlar.
    * Hedef, tam olarak istenen ondalık sayı değerinin (örn. `73.42` ± küçük tolerans) üzerine denk getirmektir. Klavye desteği (basılı tutup bırakma) eklenir.
-3. **Final Ekranı — Saçma İnsanlık Sertifikası (`src/components/certificate/HumanityCertificate.tsx`):**
-   * Tüm aşamalar bitince `canvas-confetti` ile kutlama.
-   * Toplam geçen süre, başarısız deneme sayısı, hesaplanan insan olma yüzdesi (örn. `%68.4`), tahmini sinir seviyesi ve **"Tekrar Kanıtla"** butonu.
+3. **Ara Ekran — Saçma İnsanlık Sertifikası (`src/components/certificate/HumanityCertificate.tsx`):**
+   * Her `CERTIFICATE_EVERY` challenge'da bir (bkz. §0) `canvas-confetti` ile kutlama yapar; final değildir, CAPTCHA geçilmez.
+   * Toplam geçen süre, başarısız deneme sayısı, hesaplanan insan olma yüzdesi (örn. `%68.4`, her zaman geçme eşiğinin altında), tahmini sinir seviyesi ve **"Tekrar Kanıtla"** butonu (challenge döngüsüne döner).
 
 ---
 
 ## 5. Faz 2 — Entegrasyon ve Tırmanış (Escalation) Akışı
 > **Sorumlu:** 3 geliştirici sırayla `src/stages/registry.ts` dosyasını günceller.
 
-Aşamalar "Masum Başlangıç -> Tırmanan Kaos" sırasıyla dizilir:
-1. `RunawayCheckboxStage` (Ali Kaan)
-2. `AbsurdGridStage` (Arda)
-3. `MicroDiffGridStage` (Arda)
-4. `SabotageCountdownStage` (Doğukan)
-5. `DoYouKnowHimStage` (Arda)
-6. `SlingshotSliderStage` (Doğukan)
-7. `ReversePsychologyStage` (Ali Kaan)
-8. `HumanityCertificate` (Doğukan)
+Sabit sıra yoktur (bkz. §0). `registry.ts` aşağıdaki challenge **havuzunu** tutar, `App.tsx` havuzdan rastgele seçer ve her `CERTIFICATE_EVERY` challenge'da bir `HumanityCertificate` ara ekranını gösterir (havuza girmez):
+* `RunawayCheckboxStage` (Ali Kaan)
+* `AbsurdGridStage` (Arda)
+* `MicroDiffGridStage` (Arda)
+* `SabotageCountdownStage` (Doğukan)
+* `DoYouKnowHimStage` (Arda)
+* `SlingshotSliderStage` (Doğukan)
+* `ReversePsychologyStage` (Ali Kaan)
 
 ---
 
