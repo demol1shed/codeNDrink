@@ -1,5 +1,13 @@
 # SPEC.md — "Robot musun?" Teknik Şartname ve Faz Planı
 
+## 0. Temel Tasarım Kuralı (tüm aşamaları ve tüm geliştiricileri bağlar)
+Bu CAPTCHA **geçilemez**: kullanıcı hiçbir zaman "doğrulanmış" olmaz, "bitti" ekranı yoktur. Şaka budur.
+
+* **Challenge'lar sürekli ve rastgele döner.** Ekibin seçtiği challenge havuzundan (`registry.ts`) bir aşama rastgele seçilir; bitince (`onPass`) ya da başarısız olunca sıradaki yine rastgele seçilir. Sabit sıra yoktur, aynı aşama art arda bile gelebilir, döngü sonsuzdur.
+* **`onPass` artık "CAPTCHA geçildi" demek değildir**, yalnızca "bu challenge bitti, havuzdan yenisini ver" demektir. Durum (şüphe puanı, toplam deneme, geçen süre) tur boyunca birikir.
+* **Her aşama tekrar tekrar mount edilebilir.** Aşama bileşeni kendi state'ini mount'ta sıfırlar ve içeriğini (doğru hücre, hedef değer, yönerge vb.) her mount'ta rastgele üretir; sabit cevap tutmaz.
+* **Karar bekleyen çelişkiler:** Aşağıdaki §5'teki sabit tırmanış sırası ve "bitince çıkan" `HumanityCertificate` final ekranı bu kurala aykırıdır. Faz 2'den önce ekipçe karar verilecek (örn. sertifika sahte/ulaşılamaz mı, yoksa belli sürede bir "ara" ekran mı); o zamana dek bu iki maddeye göre kod yazılırken `onPass` akışı değişebilir kabul edin.
+
 ## 1. Teknoloji Yığını (Stack) ve Zorunlu Kısıtlar
 Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu olacak şekilde tasarlanmıştır:
 
