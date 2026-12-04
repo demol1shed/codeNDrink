@@ -5,7 +5,7 @@ Bu proje, **"Code and Drink"** yarışması için 3 kişilik bir ekip tarafında
 
 - **Fikir Kaynağı:** Uygulamada yer alacak CAPTCHA fikirleri ve mekanikleri kök dizindeki `captchaFikirleri.txt` dosyasında yer alır. Yeni bir aşama, görev veya özellik tasarlamadan önce mutlaka `captchaFikirleri.txt` dosyasını oku.
 - **Yol Haritası ve Spesifikasyon:** Proje faz faz ilerleyecektir. Her fazın teknik detayları, görev dağılımı ve kabul kriterleri daha sonra oluşturulacak olan `SPEC.md` dosyasında tanımlanacaktır. `SPEC.md` mevcut olduğunda tüm geliştirmeler oradaki faz planına göre yapılır.
-- **Teslim ZIP'i (ekip kararı):** ZIP, AI Studio'dan değil bu repodan üretilir (`git archive --format=zip -o robot-musun.zip HEAD -- . ':(exclude).gitignore'`). `git archive` yalnızca izlenen dosyaları alır (`.git`, `node_modules` girmez) ama `.gitignore`'u alır; nokta ile başlayan ad yasak olduğu için dışlama pathspec'i şarttır. `index.html` ve `index.tsx` repo kökünde durmalıdır.
+- **Teslim ZIP'i (ekip kararı):** ZIP, AI Studio'dan değil bu repodan üretilir (`git archive --format=zip -o robot-musun.zip HEAD -- . ':(exclude).gitignore' ':(exclude)vite.config.ts'`). `git archive` yalnızca izlenen dosyaları alır (`.git`, `node_modules` girmez) ama `.gitignore`'u alır; nokta ile başlayan ad yasak olduğu için dışlama pathspec'i şarttır. `vite.config.ts` yalnızca yerel geliştirme içindir; izinli listede olmayan paketler import ettiği için o da dışlanır. `index.html` ve `index.tsx` repo kökünde durmalıdır.
 
 ---
 
