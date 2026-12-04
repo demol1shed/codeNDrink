@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { stages } from './src/stages/registry';
 import type { CertificateProps } from './src/types/captcha';
 
@@ -29,14 +29,9 @@ export default function App() {
   const [showCertificate, setShowCertificate] = useState(false);
   const [suspicionScore, setSuspicionScore] = useState(50);
   const [totalAttempts, setTotalAttempts] = useState(0);
-  const [elapsedMs, setElapsedMs] = useState(0);
+  // A ref, not ticking state: App must not re-render stages every second.
+  const startedAt = useRef(Date.now());
   const passedRun = useRef(-1);
-
-  useEffect(() => {
-    const startedAt = Date.now();
-    const timer = setInterval(() => setElapsedMs(Date.now() - startedAt), 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   const nextChallenge = () => setRun((run) => ({ stageIndex: randomStageIndex(), runKey: run.runKey + 1 }));
 
@@ -69,7 +64,7 @@ export default function App() {
     <main className="flex min-h-screen items-center justify-center bg-gray-50 p-4 font-sans text-gray-900">
       {showCertificate ? (
         <CertificatePlaceholder
-          elapsedMs={elapsedMs}
+          elapsedMs={Date.now() - startedAt.current}
           totalAttempts={totalAttempts}
           suspicionScore={suspicionScore}
           onRestart={restart}
