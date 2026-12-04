@@ -85,6 +85,7 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 **Faz 0 kararları:**
 * Şüphe puanı 50'den başlar; `onFail` `suspicionDelta` (varsayılan 10) ekler, `onPass` 5 düşürür; 0–100 arasında kalır.
 * Animasyon için yalnızca `motion` kullanılır (`import { motion } from 'motion/react'`).
+* `onPass` ve `onFail` ikisi de challenge'ı bitirir (§0): `App.tsx` rastgele yenisini mount eder, hata mesajı toast olarak görünür. Aşama içinde tekrar denenecek bir adım için `onFail` çağrılmaz.
 * `onPass`/`onFail` her render'da yeni referans alır; aşamalar bunları effect dependency listesine koymamalı (gerekirse ref'te tutun).
 * Aşama bileşenleri `default export` edilir. `registry.ts` kayıtları `StageDef`, sertifika prop'ları `CertificateProps` tipindedir (`src/types/captcha.ts`).
 * `canvas-confetti` varsayılan olarak Web Worker kullanır; sunucuda çalışmadığı için `confetti.create(canvas, { useWorker: false })` kullanılmalıdır.
