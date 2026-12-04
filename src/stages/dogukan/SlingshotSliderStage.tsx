@@ -30,9 +30,11 @@ const STOP_SPEED = 4;
 const MIN_ANGLE = -20;
 const MAX_ANGLE = 89;
 const TOLERANCE = 0.5;
+// onFail ends the challenge (SPEC Faz 0), so misses before the last shot stay inside the stage.
+const SHOTS = 3;
 const CHARGE_PER_S = 0.4; // keyboard: holding Space/Enter adds 40% power per second
 const RESULT_PAUSE_MS = 1400;
-const TARGET_SHIFT_CHANCE = 0.3;
+const TARGET_SHIFT_CHANCE = 0.25;
 
 const randomTarget = () => Math.round((20 + Math.random() * 75) * 100) / 100;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -67,6 +69,7 @@ export default function SlingshotSliderStage({ onPass, onFail, onInteraction }: 
   const [message, setMessage] = useState('');
   const [hit, setHit] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [shotsLeft, setShotsLeft] = useState(SHOTS);
 
   const callbacks = useRef({ onPass, onFail, onInteraction });
   callbacks.current = { onPass, onFail, onInteraction };
@@ -105,6 +108,7 @@ export default function SlingshotSliderStage({ onPass, onFail, onInteraction }: 
     const s = state.current;
     const value = xToValue(x);
     s.attempts += 1;
+    setShotsLeft(SHOTS - s.attempts);
     setPhaseBoth('result');
     setLanded({ value, x });
     setLastTrail(path);
@@ -127,12 +131,22 @@ export default function SlingshotSliderStage({ onPass, onFail, onInteraction }: 
       return;
     }
 
-    let reason = MISS_LINES[(s.attempts - 1) % MISS_LINES.length](tStr, vStr);
-    const shift = Math.random() < TARGET_SHIFT_CHANCE;
-    if (shift) reason += ' Ayrıca hedef değişti, çünkü öyle istedik.';
-    setMessage(reason);
+    const miss = MISS_LINES[(s.attempts - 1) % MISS_LINES.length](tStr, vStr);
     if (canPlaySound()) playFailTrombone();
-    callbacks.current.onFail(reason, 3);
+
+    if (s.attempts >= SHOTS) {
+      setMessage(`${miss} Atış hakkın bitti.`);
+      // Let the last landing be seen before App swaps in the next challenge.
+      timer.current = setTimeout(() => {
+        if (s.done) return;
+        s.done = true;
+        callbacks.current.onFail(`${SHOTS} atışta ${tStr} tutturamadın. Son atış: ${vStr}. Robot nişancılığı.`, 3);
+      }, RESULT_PAUSE_MS);
+      return;
+    }
+
+    const shift = Math.random() < TARGET_SHIFT_CHANCE;
+    setMessage(shift ? `${miss} Ayrıca hedef değişti, çünkü öyle istedik.` : miss);
 
     timer.current = setTimeout(() => {
       if (shift) setTarget(randomTarget());
@@ -412,6 +426,7 @@ export default function SlingshotSliderStage({ onPass, onFail, onInteraction }: 
         <span>Güç: %{(aim.power * 100).toFixed(1)}</span>
         <span>Düşen: {landed === null ? '—' : landed.value.toFixed(2)}</span>
         <span>Hedef: {target.toFixed(2)} ± {TOLERANCE}</span>
+        <span className={cn(shotsLeft === 1 && 'font-bold text-red-600')}>Kalan atış: {shotsLeft}/{SHOTS}</span>
       </div>
 
       <p

@@ -22,25 +22,24 @@ const TAUNTS = [
   'Robotlar beklemeyi sevmez. Sen de sevmiyor gibisin.',
 ];
 
+// onFail ends the challenge (SPEC Faz 0), so the reason, shown as a toast, carries the hint.
 const FAIL_REASONS = [
-  'Süreyi hızlandırarak bitirdin. Sabırsız robot tespit edildi.',
-  'Saat sıfırlandı çünkü elin rahat durmadı.',
-  'Bekle dedik, koş demedik. Baştan.',
+  'Süreyi hızlandırarak bitirdin. Sabırsız robot tespit edildi. (İnsanlar bekleyebilir.)',
+  'Elin rahat durmadı, saat erken bitti. Bir insan sadece beklerdi.',
+  'Bekle dedik, koş demedik. Robotlar beklemeyi bilmez.',
 ];
 
 export default function SabotageCountdownStage({ onPass, onFail, onInteraction }: StageProps) {
   const [remaining, setRemaining] = useState(START_SECONDS);
   const [speed, setSpeed] = useState(1);
   const [taunt, setTaunt] = useState('');
-  const [failReason, setFailReason] = useState('');
-  const [fails, setFails] = useState(0);
   const [fakeLabel] = useState(() => FAKE_BUTTON_LABELS[Math.floor(Math.random() * FAKE_BUTTON_LABELS.length)]);
 
   // onPass/onFail get new references on every App render: keep them in refs (SPEC Faz 0).
   const callbacks = useRef({ onPass, onFail, onInteraction });
   callbacks.current = { onPass, onFail, onInteraction };
 
-  const sim = useRef({ remaining: START_SECONDS, speed: 1, lastInputAt: 0, fails: 0, done: false });
+  const sim = useRef({ remaining: START_SECONDS, speed: 1, lastInputAt: 0, done: false });
   const taunts = useRef(shuffle(TAUNTS));
   const tauntIndex = useRef(0);
   const startedAt = useRef(0);
@@ -94,23 +93,13 @@ export default function SabotageCountdownStage({ onPass, onFail, onInteraction }
         s.remaining = Math.max(0, s.remaining - (dt / 1000) * s.speed);
 
         if (s.remaining === 0) {
+          s.done = true;
           if (now - s.lastInputAt >= QUIET_MS) {
-            s.done = true;
             if (canPlaySound()) playSuccess();
-            callbacks.current.onPass({
-              attempts: s.fails + 1,
-              timeSpentMs: Math.round(now - startedAt.current),
-            });
+            callbacks.current.onPass({ attempts: 1, timeSpentMs: Math.round(now - startedAt.current) });
           } else {
-            s.fails += 1;
-            setFails(s.fails);
-            const reason = FAIL_REASONS[(s.fails - 1) % FAIL_REASONS.length];
-            setFailReason(reason);
-            setTaunt('');
             if (canPlaySound()) playFailTrombone();
-            callbacks.current.onFail(reason, 5);
-            s.remaining = START_SECONDS;
-            s.speed = 1;
+            callbacks.current.onFail(FAIL_REASONS[Math.floor(Math.random() * FAIL_REASONS.length)], 5);
           }
         }
 
@@ -177,18 +166,9 @@ export default function SabotageCountdownStage({ onPass, onFail, onInteraction }
         {fakeLabel}
       </button>
 
-      <div className="flex min-h-12 flex-col gap-1" role="status" aria-live="polite">
-        {failReason && (
-          <p className="text-sm font-semibold text-red-600">
-            {failReason} (×{fails})
-          </p>
-        )}
-        <p className="text-sm text-orange-600">{taunt}</p>
-      </div>
-
-      {fails > 0 && (
-        <p className="text-xs text-gray-400">İpucu: insanlar bekleyebilir. Robotlar bekleyemez.</p>
-      )}
+      <p className="min-h-6 text-sm text-orange-600" aria-live="polite">
+        {taunt}
+      </p>
     </section>
   );
 }
