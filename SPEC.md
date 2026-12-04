@@ -1,4 +1,4 @@
-# spec.md — "Robot musun?" Teknik Şartname ve Faz Planı
+# SPEC.md — "Robot musun?" Teknik Şartname ve Faz Planı
 
 ## 1. Teknoloji Yığını (Stack) ve Zorunlu Kısıtlar
 Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu olacak şekilde tasarlanmıştır:
@@ -28,7 +28,7 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 ├── App.tsx                        # State tabanlı aşama yöneticisi
 ├── captchaFikirleri.txt           # Fikir referans dosyası
 ├── CLAUDE.md                      # Yarışma kuralları ve ekip kılavuzu
-├── spec.md                        # Bu doküman
+├── SPEC.md                        # Bu doküman
 ├── public/
 │   └── images/
 │       └── arda/                  # SADECE Arda (Yerel görseller - boşluksuz, Türkçe karaktersiz)

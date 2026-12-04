@@ -4,7 +4,8 @@
 Bu proje, **"Code and Drink"** yarışması için 3 kişilik bir ekip tarafından geliştirilen React + TypeScript tabanlı bir **"Robot musun?"** testidir.
 
 - **Fikir Kaynağı:** Uygulamada yer alacak CAPTCHA fikirleri ve mekanikleri kök dizindeki `captchaFikirleri.txt` dosyasında yer alır. Yeni bir aşama, görev veya özellik tasarlamadan önce mutlaka `captchaFikirleri.txt` dosyasını oku.
-- **Yol Haritası ve Spesifikasyon:** Proje faz faz ilerleyecektir. Her fazın teknik detayları, görev dağılımı ve kabul kriterleri daha sonra oluşturulacak olan `spec.md` dosyasında tanımlanacaktır. `spec.md` mevcut olduğunda tüm geliştirmeler oradaki faz planına göre yapılır.
+- **Yol Haritası ve Spesifikasyon:** Proje faz faz ilerleyecektir. Her fazın teknik detayları, görev dağılımı ve kabul kriterleri daha sonra oluşturulacak olan `SPEC.md` dosyasında tanımlanacaktır. `SPEC.md` mevcut olduğunda tüm geliştirmeler oradaki faz planına göre yapılır.
+- **Teslim ZIP'i (ekip kararı):** ZIP, AI Studio'dan değil bu repodan üretilir (`git archive --format=zip -o robot-musun.zip HEAD -- . ':(exclude).gitignore'`). `git archive` yalnızca izlenen dosyaları alır (`.git`, `node_modules` girmez) ama `.gitignore`'u alır; nokta ile başlayan ad yasak olduğu için dışlama pathspec'i şarttır. `index.html` ve `index.tsx` repo kökünde durmalıdır.
 
 ---
 
@@ -64,7 +65,7 @@ Bu kurallarla çelişen bir istek gelirse, kurallara uygun bir alternatifle kar�
 ├── index.css                  # @import "tailwindcss"; ve @theme ayarları
 ├── App.tsx                    # Ekranlar arası state tabanlı akış (router yok)
 ├── captchaFikirleri.txt       # Fikir listesi (yalnızca referans)
-├── spec.md                    # Faz faz teknik şartname (oluşturulacak)
+├── SPEC.md                    # Faz faz teknik şartname
 ├── public/                    # Yerel statik medya dosyaları (izinli uzantılar, boşluksuz isimler)
 └── src/
     ├── types/
