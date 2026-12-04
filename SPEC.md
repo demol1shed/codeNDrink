@@ -124,7 +124,7 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
    * 3x3 veya 4x4 ızgarada tamamen inline SVG ile çizilmiş trafik lambaları.
    * Bir tanesinin genişliği diğerlerinden tam **2 piksel** daha geniştir; kullanıcıdan bunu bulması istenir. Yanlış seçimde `onFail` ile alaycı hata tetiklenir.
 3. **Aşama 5 — "Bu Adam Kim?" (`src/stages/arda/DoYouKnowHimStage.tsx`):**
-   * `public/images/arda/gizemli-adam.jpg` (ekibin koyacağı yerel fotoğraf) ekranda gösterilir.
+   * `public/images/arda/gizemli-adam.jpeg` (ekibin koyduğu yerel fotoğraf) ekranda gösterilir.
    * 6 şık (Mustafa Eren Okumuş, Doğu Karagöz, Doğukan Kamyoncu, Yusuf Efe Taşdelemeyen, Arda Kaan Taşer, Kenan İmirzalıoğlu) her mount'ta rastgele sıralanır. Doğru cevap **Kenan İmirzalıoğlu**.
    * Doğru cevap hemen `onPass` çağırır (sıradaki rastgele challenge'a geçilir, tamamlama/kutlama ekranı yok). Yanlış cevap seçilen ismi içeren alaycı mesajla `onFail` çağırır.
 
