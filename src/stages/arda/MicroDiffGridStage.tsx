@@ -28,22 +28,16 @@ function TrafficLight({ width }: { width: number }) {
 
 export default function MicroDiffGridStage({ onPass, onFail, onInteraction }: StageProps) {
   const [oddIndex] = useState(() => Math.floor(Math.random() * CELLS));
-  const [attempts, setAttempts] = useState(0);
-  const [message, setMessage] = useState('');
   const startedAt = useRef(Date.now());
 
+  // A wrong pick ends the challenge (onFail starts a new random one); the toast shows the taunt.
   const pick = (i: number) => {
     onInteraction?.();
-    const next = attempts + 1;
-    setAttempts(next);
     if (i === oddIndex) {
-      setMessage('');
-      onPass({ attempts: next, timeSpentMs: Date.now() - startedAt.current });
+      onPass({ attempts: 1, timeSpentMs: Date.now() - startedAt.current });
       return;
     }
-    const taunt = TAUNTS[(next - 1) % TAUNTS.length];
-    setMessage(taunt);
-    onFail(taunt, 5);
+    onFail(TAUNTS[Math.floor(Math.random() * TAUNTS.length)], 5);
   };
 
   return (
@@ -64,9 +58,6 @@ export default function MicroDiffGridStage({ onPass, onFail, onInteraction }: St
           </button>
         ))}
       </div>
-      <p className="min-h-6 text-sm text-red-600" role="status" aria-live="polite">
-        {message}
-      </p>
     </section>
   );
 }
