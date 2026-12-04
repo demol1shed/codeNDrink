@@ -1,0 +1,11 @@
+1- Aşırı Spesifik Görsel Seçimleri: Klasik fotoğraf ızgarasında "Trafik lambası olmayan ama olsaydı yakışacak kareler", "Hafif melankoli barındıran kareler", "Şifresi '123456' gibi duran kişiler" veya "Hangisi aslında kek?" gibi absürt komutlar verilir.
+2- Gerçekçi bir "Ben robot değilim" kutusu tıklanacakken yana kaçar.
+3- Tıklandıktan sonra tik kendi kendine silinip "Emin olamadım, bir daha bas" diyebilir.
+4- Ekranın %80'ini kaplayan yanıp sönen "EVET, BEN BİR ROBOTUM" butonu varken gerçek "İnsanım" seçeneği, gizlilik politikasındaki 6 puntoluk bir noktalama işaretine gizlenir.
+5- Her sayfada "On dolar ver insan ol secenegi cok asiri rahatsiz edici ve dikkat cekici bir sekilde bulunsun".
+6- Sana benim tarafimdan verilen bir fotograf ile "Bu adami taniyor musunuz. Evet/Hayir" secenegi olacak. Evet cevabina ayri, hayir cevabina ayri bir cevap verilecek.
+7- Micro-fark gridler: Bir trafik lambasinin genisliginin diger trafik lambalarindan 2 pixel daha genis olanini sec vs.
+8- 10 saniye suren bir countdown ama her mouse veya keyboard inputunda sure hizlaniyor.
+9- Sapan kaydırıcılar: Bir kaydırıcıyı, tıpkı Angry Birds oyunundaki fırlatma mekanizmasında olduğu gibi geriye çekerek tam olarak belirli bir ondalık sayı değerinin üzerine gelmesini sağlayın.
+
+bunlar haricinde aklina gelen fikirleri verebilirsin.
