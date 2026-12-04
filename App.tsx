@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import GameShell from './src/components/layout/GameShell';
+import type { ToastMessage } from './src/components/layout/Toast';
 import { stages } from './src/stages/registry';
 import type { CertificateProps } from './src/types/captcha';
 
@@ -32,6 +34,7 @@ export default function App() {
   // A ref, not ticking state: App must not re-render stages every second.
   const startedAt = useRef(Date.now());
   const passedRun = useRef(-1);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const nextChallenge = () => setRun((run) => ({ stageIndex: randomStageIndex(), runKey: run.runKey + 1 }));
 
@@ -47,8 +50,8 @@ export default function App() {
     else nextChallenge();
   };
 
-  // The stage shows its own failure message; toasts arrive with GameShell (Phase 1).
-  const handleFail = (_reason: string, suspicionDelta = 10) => {
+  const handleFail = (reason: string, suspicionDelta = 10) => {
+    setToast((previous) => ({ id: (previous?.id ?? 0) + 1, text: reason }));
     setSuspicionScore((score) => clampScore(score + suspicionDelta));
     setTotalAttempts((count) => count + 1);
   };
@@ -61,7 +64,7 @@ export default function App() {
   const Stage = stages[stageIndex]?.component;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 p-4 font-sans text-gray-900">
+    <GameShell suspicionScore={suspicionScore} startedAt={startedAt.current} toast={toast}>
       {showCertificate ? (
         <CertificatePlaceholder
           elapsedMs={Date.now() - startedAt.current}
@@ -74,6 +77,6 @@ export default function App() {
       ) : (
         <p>Henüz challenge yok.</p>
       )}
-    </main>
+    </GameShell>
   );
 }
