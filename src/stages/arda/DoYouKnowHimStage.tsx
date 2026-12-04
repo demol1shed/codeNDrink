@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import type { StageProps } from '../../types/captcha';
 
-// Photo arrives later: set to '/images/arda/gizemli-adam.jpg' and the placeholder disappears.
-const PHOTO_SRC = '';
+// Empty string shows the placeholder SVG instead of the photo.
+const PHOTO_SRC = '/images/arda/gizemli-adam.jpeg';
 
 const CORRECT = 'Kenan İmirzalıoğlu';
 const NAMES = [
