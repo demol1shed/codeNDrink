@@ -40,6 +40,10 @@ export default function TenDollarBait() {
       </motion.button>
       <Modal open={open} title="Ödeme başarısız" onClose={() => setOpen(false)}>
         <p>{REJECTIONS[(clicks - 1 + REJECTIONS.length) % REJECTIONS.length]}</p>
+        {/* Plain text on purpose: the competition rules forbid relying on external links. */}
+        <p className="mt-3 text-sm text-gray-600">
+          10$ yerine takip kabul ediyoruz. Instagram: <strong className="select-all">vantaforge.studios</strong>
+        </p>
       </Modal>
     </>
   );
