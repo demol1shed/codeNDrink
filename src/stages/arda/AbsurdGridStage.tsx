@@ -47,13 +47,10 @@ export default function AbsurdGridStage({ onPass, onFail, onInteraction }: Stage
   const [prompt] = useState(() => PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
   const [cells] = useState(() => shuffle(prompt.cells));
   const [selected, setSelected] = useState<Set<number>>(new Set());
-  const [attempts, setAttempts] = useState(0);
-  const [message, setMessage] = useState('');
   const startedAt = useRef(Date.now());
 
   const toggle = (i: number) => {
     onInteraction?.();
-    setMessage('');
     setSelected((prev) => {
       const next = new Set(prev);
       if (!next.delete(i)) next.add(i);
@@ -61,19 +58,14 @@ export default function AbsurdGridStage({ onPass, onFail, onInteraction }: Stage
     });
   };
 
+  // A wrong answer ends the challenge (onFail starts a new random one); the toast shows the taunt.
   const verify = () => {
     onInteraction?.();
-    const next = attempts + 1;
-    setAttempts(next);
-    const correct = cells.every((c, i) => c.ok === selected.has(i));
-    if (correct) {
-      setMessage('');
-      onPass({ attempts: next, timeSpentMs: Date.now() - startedAt.current });
+    if (cells.every((c, i) => c.ok === selected.has(i))) {
+      onPass({ attempts: 1, timeSpentMs: Date.now() - startedAt.current });
       return;
     }
-    const taunt = TAUNTS[(next - 1) % TAUNTS.length];
-    setMessage(taunt);
-    onFail(taunt, 4);
+    onFail(TAUNTS[Math.floor(Math.random() * TAUNTS.length)], 4);
   };
 
   return (
@@ -102,9 +94,6 @@ export default function AbsurdGridStage({ onPass, onFail, onInteraction }: Stage
       >
         Doğrula
       </button>
-      <p className="min-h-6 text-sm text-red-600" role="status" aria-live="polite">
-        {message}
-      </p>
     </section>
   );
 }

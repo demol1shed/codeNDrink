@@ -51,22 +51,16 @@ function Placeholder() {
 export default function DoYouKnowHimStage({ onPass, onFail, onInteraction }: StageProps) {
   // Option order is rolled on every mount (SPEC section 0).
   const [options] = useState(() => shuffle(NAMES));
-  const [attempts, setAttempts] = useState(0);
-  const [message, setMessage] = useState('');
   const startedAt = useRef(Date.now());
 
+  // A wrong name ends the challenge (onFail starts a new random one); the toast shows the taunt.
   const pick = (name: string) => {
     onInteraction?.();
-    const next = attempts + 1;
-    setAttempts(next);
     if (name === CORRECT) {
-      setMessage('');
-      onPass({ attempts: next, timeSpentMs: Date.now() - startedAt.current });
+      onPass({ attempts: 1, timeSpentMs: Date.now() - startedAt.current });
       return;
     }
-    const taunt = TAUNTS[(next - 1) % TAUNTS.length](name);
-    setMessage(taunt);
-    onFail(taunt, 5);
+    onFail(TAUNTS[Math.floor(Math.random() * TAUNTS.length)](name), 5);
   };
 
   return (
@@ -91,9 +85,6 @@ export default function DoYouKnowHimStage({ onPass, onFail, onInteraction }: Sta
           </button>
         ))}
       </div>
-      <p className="min-h-6 text-sm text-red-600" role="status" aria-live="polite">
-        {message}
-      </p>
     </section>
   );
 }
