@@ -14,12 +14,7 @@ const NAMES = [
   CORRECT,
 ];
 
-// Names are never inflected with suffixes, so the templates stay grammatical for any name.
-const TAUNTS: ((name: string) => string)[] = [
-  (n) => `"${n}" dedin. Hayır.`,
-  (n) => `${n}: bu cevap sisteme kaydedildi.`,
-  (n) => `Cevabın "${n}". Bir robot daha iyi tahmin ederdi.`,
-];
+const WRONG_TOAST = 'denileni yapsana lan hamsi kafalı';
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -53,14 +48,14 @@ export default function DoYouKnowHimStage({ onPass, onFail, onInteraction }: Sta
   const [options] = useState(() => shuffle(NAMES));
   const startedAt = useRef(Date.now());
 
-  // A wrong name ends the challenge (onFail starts a new random one); the toast shows the taunt.
+  // A wrong name ends the challenge (onFail starts a new random one) and toasts WRONG_TOAST; a correct one shows no toast.
   const pick = (name: string) => {
     onInteraction?.();
     if (name === CORRECT) {
       onPass({ attempts: 1, timeSpentMs: Date.now() - startedAt.current });
       return;
     }
-    onFail(TAUNTS[Math.floor(Math.random() * TAUNTS.length)](name), 5);
+    onFail(WRONG_TOAST, 5);
   };
 
   return (
