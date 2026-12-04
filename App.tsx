@@ -33,15 +33,20 @@ export default function App() {
   const [totalAttempts, setTotalAttempts] = useState(0);
   // A ref, not ticking state: App must not re-render stages every second.
   const startedAt = useRef(Date.now());
-  const passedRun = useRef(-1);
+  const resolvedRun = useRef(-1);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const nextChallenge = () => setRun((run) => ({ stageIndex: randomStageIndex(), runKey: run.runKey + 1 }));
 
+  // A run ends once: ignore repeated or late onPass/onFail calls from the same challenge.
+  const resolveRun = () => {
+    if (resolvedRun.current === runKey) return false;
+    resolvedRun.current = runKey;
+    return true;
+  };
+
   const handlePass = () => {
-    // A stage may call onPass twice; count each run only once.
-    if (passedRun.current === runKey) return;
-    passedRun.current = runKey;
+    if (!resolveRun()) return;
 
     const completed = completedCount + 1;
     setCompletedCount(completed);
@@ -51,9 +56,11 @@ export default function App() {
   };
 
   const handleFail = (reason: string, suspicionDelta = 10) => {
+    if (!resolveRun()) return;
     setToast((previous) => ({ id: (previous?.id ?? 0) + 1, text: reason }));
     setSuspicionScore((score) => clampScore(score + suspicionDelta));
     setTotalAttempts((count) => count + 1);
+    nextChallenge();
   };
 
   const restart = () => {
