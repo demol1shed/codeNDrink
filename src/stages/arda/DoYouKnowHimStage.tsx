@@ -4,22 +4,31 @@ import type { StageProps } from '../../types/captcha';
 // Photo arrives later: set to '/images/arda/gizemli-adam.jpg' and the placeholder disappears.
 const PHOTO_SRC = '';
 
-const REACTIONS = {
-  evet: [
-    'Tanıyorsan neden adını bilmiyorsun? Şüpheli.',
-    'Harika. Ama o seni tanımıyor, karşılıklı değil.',
-    'Demek tanıyorsun. Bu bilgiyi bir yere not ettik.',
-  ],
-  hayir: [
-    'Tanımıyorsun demek. Peki o seni tanıyor, hiç düşündün mü?',
-    'Doğru cevap, ama yanlış sebeple verdin.',
-    'Emin misin? Bu adam seni tanıyor gibi bakıyor.',
-  ],
-} as const;
+const CORRECT = 'Kenan İmirzalıoğlu';
+const NAMES = [
+  'Mustafa Eren Okumuş',
+  'Doğu Karagöz',
+  'Doğukan Kamyoncu',
+  'Yusuf Efe Taşdelemeyen',
+  'Arda Kaan Taşer',
+  CORRECT,
+];
 
-type Answer = keyof typeof REACTIONS;
+// Names are never inflected with suffixes, so the templates stay grammatical for any name.
+const TAUNTS: ((name: string) => string)[] = [
+  (n) => `"${n}" dedin. Hayır.`,
+  (n) => `${n}: bu cevap sisteme kaydedildi.`,
+  (n) => `Cevabın "${n}". Bir robot daha iyi tahmin ederdi.`,
+];
 
-const pickOne = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
+function shuffle<T>(items: T[]): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 function Placeholder() {
   return (
@@ -39,25 +48,30 @@ function Placeholder() {
   );
 }
 
-export default function DoYouKnowHimStage({ onPass, onInteraction }: StageProps) {
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [reaction, setReaction] = useState('');
+export default function DoYouKnowHimStage({ onPass, onFail, onInteraction }: StageProps) {
+  // Option order is rolled on every mount (SPEC section 0).
+  const [options] = useState(() => shuffle(NAMES));
+  const [attempts, setAttempts] = useState(0);
+  const [message, setMessage] = useState('');
   const startedAt = useRef(Date.now());
 
-  const choose = (a: Answer) => {
+  const pick = (name: string) => {
     onInteraction?.();
-    setAnswer(a);
-    setReaction(pickOne(REACTIONS[a]));
-  };
-
-  const next = () => {
-    onInteraction?.();
-    onPass({ attempts: 1, timeSpentMs: Date.now() - startedAt.current, note: answer ?? undefined });
+    const next = attempts + 1;
+    setAttempts(next);
+    if (name === CORRECT) {
+      setMessage('');
+      onPass({ attempts: next, timeSpentMs: Date.now() - startedAt.current });
+      return;
+    }
+    const taunt = TAUNTS[(next - 1) % TAUNTS.length](name);
+    setMessage(taunt);
+    onFail(taunt, 5);
   };
 
   return (
-    <section className="flex flex-col items-center gap-4 p-4">
-      <h2 className="text-xl font-semibold">Bu adamı tanıyor musunuz?</h2>
+    <section className="flex flex-col items-center gap-3 p-4">
+      <h2 className="text-xl font-semibold">Bu adam kim?</h2>
       <div className="h-[240px] w-[200px] overflow-hidden rounded-lg border border-gray-300">
         {PHOTO_SRC ? (
           <img src={PHOTO_SRC} alt="Gizemli adam" className="h-full w-full object-cover" />
@@ -65,38 +79,21 @@ export default function DoYouKnowHimStage({ onPass, onInteraction }: StageProps)
           <Placeholder />
         )}
       </div>
-      {answer === null ? (
-        <div className="flex gap-3">
+      <div className="grid grid-cols-2 gap-2" role="group" aria-label="Şıklar">
+        {options.map((name) => (
           <button
+            key={name}
             type="button"
-            onClick={() => choose('evet')}
-            className="rounded-lg bg-green-600 px-6 py-2 font-semibold text-white hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            onClick={() => pick(name)}
+            className="w-[220px] rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            Evet
+            {name}
           </button>
-          <button
-            type="button"
-            onClick={() => choose('hayir')}
-            className="rounded-lg bg-red-600 px-6 py-2 font-semibold text-white hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            Hayır
-          </button>
-        </div>
-      ) : (
-        <div className="flex flex-col items-center gap-3">
-          <p className="max-w-sm text-center" role="status" aria-live="polite">
-            {reaction}
-          </p>
-          <button
-            type="button"
-            autoFocus
-            onClick={next}
-            className="rounded-lg bg-blue-600 px-6 py-2 font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-          >
-            Sıradaki doğrulamaya geç
-          </button>
-        </div>
-      )}
+        ))}
+      </div>
+      <p className="min-h-6 text-sm text-red-600" role="status" aria-live="polite">
+        {message}
+      </p>
     </section>
   );
 }

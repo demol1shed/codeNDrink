@@ -114,9 +114,10 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 2. **Aşama 4 — Micro-Fark Gridler (`src/stages/arda/MicroDiffGridStage.tsx`):**
    * 3x3 veya 4x4 ızgarada tamamen inline SVG ile çizilmiş trafik lambaları.
    * Bir tanesinin genişliği diğerlerinden tam **2 piksel** daha geniştir; kullanıcıdan bunu bulması istenir. Yanlış seçimde `onFail` ile alaycı hata tetiklenir.
-3. **Aşama 5 — "Bu Adamı Tanıyor Musunuz?" (`src/stages/arda/DoYouKnowHimStage.tsx`):**
+3. **Aşama 5 — "Bu Adam Kim?" (`src/stages/arda/DoYouKnowHimStage.tsx`):**
    * `public/images/arda/gizemli-adam.jpg` (ekibin koyacağı yerel fotoğraf) ekranda gösterilir.
-   * **Evet** ve **Hayır** seçenekleri bulunur; her iki cevaba da kendine özgü absürt tepki ve geçiş mesajı verilir.
+   * 6 şık (Mustafa Eren Okumuş, Doğu Karagöz, Doğukan Kamyoncu, Yusuf Efe Taşdelemeyen, Arda Kaan Taşer, Kenan İmirzalıoğlu) her mount'ta rastgele sıralanır. Doğru cevap **Kenan İmirzalıoğlu**.
+   * Doğru cevap hemen `onPass` çağırır (sıradaki rastgele challenge'a geçilir, tamamlama/kutlama ekranı yok). Yanlış cevap seçilen ismi içeren alaycı mesajla `onFail` çağırır.
 
 ---
 
