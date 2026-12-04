@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { StageProps } from '../../types/captcha';
-import { PROMPTS, type Cell, type Shape } from './absurdGridData';
+import { PROMPTS, type Cell } from './absurdGridData';
 
 const TAUNTS = [
   'Yanlış. Bu kadar net bir şeyi kaçırmak çok insani.',
@@ -18,28 +18,9 @@ function shuffle<T>(items: T[]): T[] {
   return a;
 }
 
-function drawShape(s: Shape, i: number) {
-  switch (s[0]) {
-    case 'c':
-      return <circle key={i} cx={s[1]} cy={s[2]} r={s[3]} fill={s[4]} />;
-    case 'r':
-      return <rect key={i} x={s[1]} y={s[2]} width={s[3]} height={s[4]} fill={s[5]} />;
-    case 'x':
-      return (
-        <text key={i} x={s[1]} y={s[2]} fontSize={s[4]} fill={s[5]} textAnchor="middle" fontFamily="system-ui, sans-serif">
-          {s[3]}
-        </text>
-      );
-  }
-}
-
 function CellArt({ cell }: { cell: Cell }) {
-  return (
-    <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true" focusable="false">
-      <rect width="100" height="100" fill={cell.bg} />
-      {cell.shapes.map(drawShape)}
-    </svg>
-  );
+  // alt is empty on purpose: the button's aria-label already names the cell.
+  return <img src={cell.img} alt="" draggable={false} className="h-full w-full object-cover" />;
 }
 
 export default function AbsurdGridStage({ onPass, onFail, onInteraction }: StageProps) {
