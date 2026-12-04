@@ -80,7 +80,14 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 3. **Yardımcı Araçlar:**
    * `src/utils/cn.ts`: `clsx` + `tailwind-merge` birleştiricisi.
    * `src/utils/audio.ts`: Harici dosya gerektirmeyen `AudioContext` tabanlı ses fonksiyonları (`playBoing`, `playFailTrombone`, `playTick`, `playSuccess`).
-4. **State Tabanlı Akış (`App.tsx`):** `currentStageIndex`, `suspicionScore`, `totalAttempts` ve `elapsedMs` state'lerini tutan ana bileşen iskeleti.
+4. **State Tabanlı Akış (`App.tsx`):** §0'daki rastgele ve sonsuz döngüyü yönetir; `suspicionScore`, `totalAttempts` (hatalı deneme sayısı) ve `elapsedMs` tur boyunca birikir.
+
+**Faz 0 kararları:**
+* Şüphe puanı 50'den başlar; `onFail` `suspicionDelta` (varsayılan 10) ekler, `onPass` 5 düşürür; 0–100 arasında kalır.
+* Animasyon için yalnızca `motion` kullanılır (`import { motion } from 'motion/react'`).
+* Aşama bileşenleri `default export` edilir. `registry.ts` kayıtları `StageDef`, sertifika prop'ları `CertificateProps` tipindedir (`src/types/captcha.ts`).
+* `canvas-confetti` varsayılan olarak Web Worker kullanır; sunucuda çalışmadığı için `confetti.create(canvas, { useWorker: false })` kullanılmalıdır.
+* Yerel geliştirme: `npm install`, `npm run dev`, `npm run typecheck`. `package.json`, `tsconfig.json` ve `vite.config.ts` yarışma sunucusunda dikkate alınmaz.
 
 ---
 
