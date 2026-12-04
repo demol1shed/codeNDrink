@@ -126,7 +126,7 @@ Bu proje, **"Code and Drink"** yarışma sunucusunun kurallarına %100 uyumlu ol
 3. **Aşama 5 — "Bu Adam Kim?" (`src/stages/arda/DoYouKnowHimStage.tsx`):**
    * `public/images/arda/gizemli-adam.jpeg` (ekibin koyduğu yerel fotoğraf) ekranda gösterilir.
    * 6 şık (Mustafa Eren Okumuş, Doğu Karagöz, Doğukan Kamyoncu, Yusuf Efe Taşdelemeyen, Arda Kaan Taşer, Kenan İmirzalıoğlu) her mount'ta rastgele sıralanır. Doğru cevap **Kenan İmirzalıoğlu**.
-   * Doğru cevap hemen `onPass` çağırır (sıradaki rastgele challenge'a geçilir, tamamlama/kutlama ekranı yok). Yanlış cevap seçilen ismi içeren alaycı mesajla `onFail` çağırır.
+   * Doğru cevap hemen `onPass` çağırır (sıradaki rastgele challenge'a geçilir, tamamlama/kutlama ekranı yok, toast çıkmaz). Yanlış cevap yalnızca "denileni yapsana lan hamsi kafalı" toast'ıyla `onFail` çağırır.
 
 ---
 
